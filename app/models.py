@@ -6,6 +6,8 @@ from app.database import Base
 
 
 class UsageEvent(Base):
+    """Store customer usage events."""
+
     __tablename__ = "usage_events"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -16,6 +18,8 @@ class UsageEvent(Base):
 
 
 class AggregatedUsage(Base):
+    """Store aggregated usage metrics."""
+
     __tablename__ = "aggregated_usage"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -27,6 +31,8 @@ class AggregatedUsage(Base):
 
 
 class Invoice(Base):
+    """Store generated invoices."""
+
     __tablename__ = "invoices"
 
     id = Column(Integer, primary_key=True, index=True)

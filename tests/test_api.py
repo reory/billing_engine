@@ -3,6 +3,7 @@ def test_usage_endpoint(client):
     """
     Ensure the /usage endpoint accepts and stores usage events.
     """
+
     response = client.post("/usage/", json={
         "customer_id": "cust_123",
         "metric": "api_calls",

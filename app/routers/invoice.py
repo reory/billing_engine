@@ -10,6 +10,7 @@ invoice_service = InvoiceService()
 
 @router.post("/{customer_id}", summary="Generate an invoice for a customer")
 def generate_invoice(customer_id: str, db: Session = Depends(deps.get_db),):
+    """Generate an invoice for a customer."""
 
     invoice = invoice_service.generate_invoice(db, customer_id)
 
@@ -25,8 +26,7 @@ def generate_invoice(customer_id: str, db: Session = Depends(deps.get_db),):
 
 @router.get("/preview/{customer_id}",
             summary="Preview current invoice for a customer")
-def preview_invoice(
-    customer_id: str,
-    db: Session = Depends(deps.get_db),
-):
+def preview_invoice(customer_id: str,db: Session = Depends(deps.get_db),):
+    """Preview an invoice for a customer."""
+
     return invoice_service.preview_invoice(db, customer_id)

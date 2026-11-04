@@ -19,6 +19,14 @@ dependencies = [
     "python-dotenv",
 ]
 
+[dependency-groups]
+    dev = [
+        "pytest>=9.0",
+        "pytest-cov>=6.0",
+        "hypothesis>=6.0",
+        "httpx2>=2.6.0",
+    ]
+
 [project.urls]
 Homepage = "https://github.com/reory"
 Repository = "https://github.com/reory/billing_engine"
@@ -33,4 +41,4 @@ profile = "black"
 
 [tool.ruff]
 line-length = 88
-select = ["E", "F", "W"]
+lint.select = ["E", "F", "W"]

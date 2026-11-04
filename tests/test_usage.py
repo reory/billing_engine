@@ -9,6 +9,7 @@ def test_record_usage_service(db):
     Ensure UsageService correctly stores a usage event
     and returns a fully populated SQLAlchemy model.
     """
+
     payload = UsageEventCreate(
         customer_id="cust_123",
         metric="api_calls",
@@ -29,6 +30,7 @@ def test_record_usage_api(client):
     Ensure the /usage/ endpoint accepts JSON payloads,
     stores the event, and returns a valid response.
     """
+
     response = client.post("/usage/", json={
         "customer_id": "cust_123",
         "metric": "api_calls",

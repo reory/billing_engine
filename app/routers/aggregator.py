@@ -12,4 +12,6 @@ aggregator = AggregatorService()
 
 @router.post("/run", summary="Run daily usage aggregation")
 def run_aggregation(db: Session = Depends(deps.get_db)):
+    """Run daily usage aggregation."""
+
     return aggregator.run_daily_aggregation(db)

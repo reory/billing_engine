@@ -4,6 +4,8 @@ from sqlalchemy import Column, Integer, String, Float, DateTime
 from app.database import Base
 
 class AggregatedUsage(Base):
+    """Store aggregated usage metrics."""
+
     __tablename__ = "aggregated_usage"
 
     id = Column(Integer, primary_key=True, index=True)

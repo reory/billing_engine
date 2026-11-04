@@ -29,6 +29,7 @@ def db():
     Creates a brand‑new database schema for each test.
     Ensures tests never leak state into each other.
     """
+
     Base.metadata.create_all(bind=engine)
     session = TestingSessionLocal()
     try:
@@ -37,13 +38,17 @@ def db():
         session.close()
         Base.metadata.drop_all(bind=engine)
 
+
 @pytest.fixture(scope="function")
 def client(db):
     """
     Overrides FastAPI's get_db dependency so the TestClient
     uses the in‑memory test database instead of the real one.
     """
+
     def override_get_db():
+        """Provide a test database session."""
+
         try:
             yield db
         finally:

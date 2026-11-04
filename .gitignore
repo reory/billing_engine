@@ -1,5 +1,6 @@
 # --- Python ---
 __pycache__/
+.ruff_cache/
 *.py[cod]
 *.pyo
 *.pyd
@@ -31,9 +32,11 @@ instance/
 
 # --- Pytest ---
 .pytest_cache/
+.hypothesis/
 .coverage
 htmlcov/
 .cache/
+.cache
 
 # --- IDE / Editor ---
 .vscode/

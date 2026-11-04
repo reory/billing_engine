@@ -12,7 +12,10 @@ app.include_router(usage.router, prefix="/usage", tags=["usage"])
 app.include_router(invoice.router, prefix="/invoice", tags=["invoice"])
 app.include_router(aggregator.router, prefix="/aggregate", tags=["aggregator"])
 
+
 # Homepage for billing service (backend only)
 @app.get("/")
 def root():
+    """Return the API status."""
+
     return {"status": "Billing engine running successfully"}

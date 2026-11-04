@@ -5,6 +5,7 @@
 from app.database import SessionLocal
 
 def get_db():
+    """Provide a database session."""
 
     db = SessionLocal()
     try:

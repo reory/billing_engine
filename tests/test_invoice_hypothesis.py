@@ -77,17 +77,28 @@ def test_preview_invoice_invariants(usage_list):
 
     # Fake DB session with controlled query results
     class FakeQuery:
+        """Mock query object for testing."""
+
         def __init__(self, rows):
+            """Store query results."""
+
             self.rows = rows
 
         def filter(self, *args, **kwargs):
+            """Return self for query chaining."""
+
             return self
 
         def all(self):
+            """Return all stored rows."""
+
             return self.rows
 
     class FakeDB:
+        """Mock database session for testing."""
+
         def query(self, model):
+            """Return mock query results."""
 
             # Convert usage_list → fake AggregatedUsage rows
             now = datetime.utcnow()
@@ -123,10 +134,16 @@ def test_generate_invoice_invariants(usage_list):
 
     # Fake DB session that captures added invoices
     class FakeDB:
+        """Mock database session for testing."""
+
         def __init__(self):
+            """Initialise the mock database."""
+
             self.added = []
 
         def query(self, model):
+            """Return fake usage records."""
+
             now = datetime.utcnow()
             rows = [
                 make_fake_row(metric, units, now - timedelta(days=10), now)
@@ -134,7 +151,11 @@ def test_generate_invoice_invariants(usage_list):
             ]
 
             class FakeQuery:
+                """Mock query object."""
+
                 def filter(self, *args, **kwargs):
+                    """Return self for query chaining."""
+
                     return self
 
                 def all(self_inner):
@@ -143,12 +164,18 @@ def test_generate_invoice_invariants(usage_list):
             return FakeQuery()
 
         def add(self, obj):
+            """Store an object."""
+
             self.added.append(obj)
 
         def commit(self):
+            """Simulate a database commit."""
+
             pass
 
         def refresh(self, obj):
+            """Assign a mock database ID."""
+
             obj.id = 1  # simulate DB identity assignment
 
     db = FakeDB()

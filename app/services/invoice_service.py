@@ -8,6 +8,8 @@ from app.pricing import PricingEngine
 
 
 class InvoiceService:
+    """Service for invoice generation and retrieval."""
+
     pricing = PricingEngine()
 
     @staticmethod

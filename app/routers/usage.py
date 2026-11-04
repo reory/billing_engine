@@ -9,10 +9,9 @@ from app import deps
 router = APIRouter()
 
 @router.post("/", summary="Record a usage event")
-def record_usage(
-    payload: UsageEventCreate,
-    db: Session = Depends(deps.get_db),
-):
+def record_usage(payload: UsageEventCreate,db: Session = Depends(deps.get_db),):
+    """Record a usage event."""
+
     event = UsageService.record_usage(db, payload)
     return {
         "status": "ok",
