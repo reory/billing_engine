@@ -1,7 +1,9 @@
 # SQLAlchemy models: UsageEvent, AggregatedUsage, Invoice.
 
-from sqlalchemy import Column, Integer, String, Float, DateTime
-from sqlalchemy.sql import func
+from sqlalchemy import DateTime, Float, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import func
+from datetime import datetime
 from app.database import Base
 
 
@@ -10,11 +12,12 @@ class UsageEvent(Base):
 
     __tablename__ = "usage_events"
 
-    id = Column(Integer, primary_key=True, index=True)
-    customer_id = Column(String, index=True)
-    metric = Column(String, index=True)
-    units = Column(Float)
-    timestamp = Column(DateTime(timezone=True), server_default=func.now())
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    customer_id: Mapped[str] = mapped_column(String, index=True)
+    metric: Mapped[str] = mapped_column(String, index=True)
+    units: Mapped[float] = mapped_column(Float)
+    timestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now())
 
 
 class AggregatedUsage(Base):
@@ -22,12 +25,12 @@ class AggregatedUsage(Base):
 
     __tablename__ = "aggregated_usage"
 
-    id = Column(Integer, primary_key=True, index=True)
-    customer_id = Column(String, index=True)
-    metric = Column(String, index=True)
-    total_units = Column(Float)
-    period_start = Column(DateTime(timezone=True))
-    period_end = Column(DateTime(timezone=True))
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    customer_id: Mapped[str] = mapped_column(String, index=True)
+    metric: Mapped[str] = mapped_column(String, index=True)
+    total_units: Mapped[float] = mapped_column(Float)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class Invoice(Base):
@@ -35,9 +38,10 @@ class Invoice(Base):
 
     __tablename__ = "invoices"
 
-    id = Column(Integer, primary_key=True, index=True)
-    customer_id = Column(String, index=True)
-    amount = Column(Float)
-    period_start = Column(DateTime(timezone=True))
-    period_end = Column(DateTime(timezone=True))
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    id: Mapped[str] = mapped_column(Integer, primary_key=True, index=True)
+    customer_id: Mapped[str] = mapped_column(String, index=True)
+    amount: Mapped[float] = mapped_column(Float)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now())

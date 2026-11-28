@@ -1,10 +1,13 @@
 import math
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from hypothesis import given, strategies as st
 
 from app.services.invoice_service import InvoiceService
 from app.models import AggregatedUsage, Invoice
+
+from typing import cast
+from sqlalchemy.orm import Session
 
 
 def make_fake_row(metric: str, units: float, start: datetime, end: datetime):
@@ -101,7 +104,7 @@ def test_preview_invoice_invariants(usage_list):
             """Return mock query results."""
 
             # Convert usage_list → fake AggregatedUsage rows
-            now = datetime.utcnow()
+            now = datetime.now(timezone.utc)
             rows = [
                 make_fake_row(metric, units, now - timedelta(days=10), now)
                 for metric, units in usage_list
@@ -110,7 +113,10 @@ def test_preview_invoice_invariants(usage_list):
 
     db = FakeDB()
 
-    result = InvoiceService.preview_invoice(db, "cust")
+    result = InvoiceService.preview_invoice(
+        cast(Session,db),
+        "cust",
+    )
 
     # Structure invariants
     assert "customer_id" in result
@@ -125,7 +131,7 @@ def test_preview_invoice_invariants(usage_list):
 
     # Period invariants
     assert result["period_end"] >= result["period_start"]
-    assert result["period_end"] <= datetime.utcnow()
+    assert result["period_end"] <= datetime.now(timezone.utc)
 
 
 @given(usage_list_strategy)
@@ -144,7 +150,7 @@ def test_generate_invoice_invariants(usage_list):
         def query(self, model):
             """Return fake usage records."""
 
-            now = datetime.utcnow()
+            now = datetime.now(timezone.utc)
             rows = [
                 make_fake_row(metric, units, now - timedelta(days=10), now)
                 for metric, units in usage_list
@@ -159,6 +165,8 @@ def test_generate_invoice_invariants(usage_list):
                     return self
 
                 def all(self_inner):
+                    """Return all mocked query results."""
+
                     return rows
 
             return FakeQuery()
@@ -180,7 +188,10 @@ def test_generate_invoice_invariants(usage_list):
 
     db = FakeDB()
 
-    invoice = InvoiceService.generate_invoice(db, "cust")
+    invoice = InvoiceService.generate_invoice(
+        cast(Session, db),
+        "cust",
+    )
 
     # Type invariants
     assert isinstance(invoice, Invoice)
@@ -191,7 +202,7 @@ def test_generate_invoice_invariants(usage_list):
 
     # Period invariants
     assert invoice.period_end >= invoice.period_start
-    assert invoice.period_end <= datetime.utcnow()
+    assert invoice.period_end <= datetime.now(timezone.utc)
 
     # DB invariants
     assert len(db.added) == 1

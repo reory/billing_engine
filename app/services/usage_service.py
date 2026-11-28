@@ -6,6 +6,8 @@ from app.schemas import UsageEventCreate
 
 
 class UsageService:
+    """Record and manage customer usage events."""
+
     @staticmethod
     def record_usage(db: Session, data: UsageEventCreate) -> UsageEvent:
         """Create, save, and return a new usage event record."""

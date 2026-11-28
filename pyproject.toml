@@ -17,6 +17,7 @@ dependencies = [
     "redis",
     "rq",
     "python-dotenv",
+    "rq-scheduler>=0.14.0",
 ]
 
 [dependency-groups]

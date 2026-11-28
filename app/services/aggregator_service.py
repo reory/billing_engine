@@ -1,7 +1,7 @@
 # aggregates the data for the invoice generation
 
 from sqlalchemy.orm import Session
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from app.models import UsageEvent, AggregatedUsage
 
 
@@ -13,7 +13,7 @@ class AggregatorService:
         """Perform daily data aggregation using the provided DB session."""
 
         # Define the aggregation window (24 hrs)
-        period_end = datetime.utcnow()
+        period_end = datetime.now(timezone.utc)
         period_start = period_end - timedelta(days=1)
 
         # Fetch raw usage events for the period

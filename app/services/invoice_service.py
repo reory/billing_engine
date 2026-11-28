@@ -1,7 +1,7 @@
 # Business logic layer generates the invoice
 
 from sqlalchemy.orm import Session
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from app.models import AggregatedUsage, Invoice
 from app.pricing import PricingEngine
@@ -17,7 +17,7 @@ class InvoiceService:
         """Generate a preview of the invoice for the specified customer."""
 
         # Billing period: last 30 days (same as real invoice)
-        period_end = datetime.utcnow()
+        period_end = datetime.now(timezone.utc)
         period_start = period_end - timedelta(days=30)
 
         # Fetch aggregated usage for this customer + period
@@ -49,7 +49,7 @@ class InvoiceService:
         """Generate and return a invoice for the specified customer."""
 
         # Billing period (simple: last 30 days)
-        period_end = datetime.utcnow()
+        period_end = datetime.now(timezone.utc)
         period_start = period_end - timedelta(days=30)
 
         # Fetch aggregated usage for this customer + period

@@ -2,13 +2,15 @@
 # run the script - rq worker (run in a separate terminal)
 
 import redis
-from rq import Worker, Queue, Connection
+from rq import Worker, Queue
 
 listen = ["default"]
 
 redis_conn = redis.Redis()
 
 if __name__ == "__main__":
-    with Connection(redis_conn):
-        worker = Worker(list(map(Queue, listen)))
-        worker.work()
+    worker = Worker(
+        [Queue(name, connection=redis_conn) for name in listen],
+        connection=redis_conn,
+    )
+    worker.work()
