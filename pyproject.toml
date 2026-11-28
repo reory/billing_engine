@@ -26,11 +26,21 @@ dependencies = [
         "pytest-cov>=6.0",
         "hypothesis>=6.0",
         "httpx2>=2.6.0",
-    ]
+]
 
 [project.urls]
 Homepage = "https://github.com/reory"
 Repository = "https://github.com/reory/billing_engine"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
 
 # Optional: tools configuration
 [tool.black]

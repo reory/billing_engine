@@ -403,15 +403,17 @@ Stores generated invoice records.
 ## 🧪 Running Tests
 
 Run the full test suite:
+> Tests are executed via `python -m pytest` to ensure the correct
+> project import path is used.
 
 ```bash
-pytest
+uv run python -m pytest
 ```
 
 Run tests with coverage:
 
 ```bash
-pytest --cov=app --cov-report=term-missing
+uv run python -m pytest --cov=app --cov-report=term-missing
 ```
 
 ### Test Coverage Includes
